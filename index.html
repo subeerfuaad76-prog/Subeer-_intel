@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subeer Fuaad | Intel Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .intel-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #00c6ff;
+            color: #00c6ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-6">
+
+    <header class="text-center my-10">
+        <h1 class="text-4xl font-bold mb-2">Subeer Fuaad Cabdi</h1>
+        <p class="text-cyan-400 tracking-widest uppercase text-sm">Web Developer & Intel Analyst</p>
+        <div class="h-1 w-20 bg-cyan-500 mx-auto mt-4"></div>
+    </header>
+
+    <div class="glass p-8 rounded-3xl w-full max-w-md shadow-2xl border-t-2 border-cyan-500">
+        <h2 class="text-center text-xl font-bold mb-6 tracking-tighter text-cyan-300 italic">SYSTEM: RISK ANALYZER v2.5</h2>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">DATA SOURCE</label>
+                <select id="source" class="intel-input w-full p-3 rounded-lg outline-none">
+                    <option value="1">Unverified Info</option>
+                    <option value="2">Trusted Agent</option>
+                    <option value="3">Satellite/Direct Signal</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">URGENCY LEVEL</label>
+                <select id="urgency" class="intel-input w-full p-3 rounded-lg outline-none">
+                    <option value="1">Low Priority</option>
+                    <option value="2">Tactical Alert</option>
+                    <option value="3">Immediate Threat</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">IMPACT RADIUS</label>
+                <select id="impact" class="intel-input w-full p-3 rounded-lg outline-none">
+                    <option value="1">Localized</option>
+                    <option value="2">Regional</option>
+                    <option value="3">National/Security</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="runAnalysis()" class="w-full mt-8 bg-cyan-600 hover:bg-white hover:text-black transition-all duration-500 py-3 rounded-full font-bold shadow-lg shadow-cyan-900/50 uppercase tracking-widest">
+            Execute Analysis
+        </button>
+
+        <div id="result" class="hidden mt-6 p-4 rounded-xl text-center border-2 animate-pulse">
+            <span id="riskText" class="text-xl font-black"></span>
+        </div>
+    </div>
+
+    <footer class="mt-auto pt-10 pb-4 opacity-50 text-xs">
+        <p>© 2026 Subeer Portfolio | Built for Security & Intelligence</p>
+    </footer>
+
+    <script>
+        function runAnalysis() {
+            const s = parseInt(document.getElementById('source').value);
+            const u = parseInt(document.getElementById('urgency').value);
+            const i = parseInt(document.getElementById('impact').value);
+            const score = s + u + i;
+            
+            const resBox = document.getElementById('result');
+            const resText = document.getElementById('riskText');
+            resBox.classList.remove('hidden');
+
+            if(score <= 4) {
+                resText.innerText = "THREAT LEVEL: LOW";
+                resBox.className = "mt-6 p-4 rounded-xl text-center border-2 border-green-500 text-green-400";
+            } else if(score <= 7) {
+                resText.innerText = "THREAT LEVEL: ELEVATED";
+                resBox.className = "mt-6 p-4 rounded-xl text-center border-2 border-yellow-500 text-yellow-400";
+            } else {
+                resText.innerText = "THREAT LEVEL: CRITICAL";
+                resBox.className = "mt-6 p-4 rounded-xl text-center border-2 border-red-500 text-red-500 bg-red-900/10";
+            }
+        }
+    </script>
+</body>
+</html>
